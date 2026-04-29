@@ -12,6 +12,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -375,7 +378,6 @@
                     </div>
                 </div>
             </section>
-            </section>
 
             <!-- Integration Section -->
             <section class="p-1 md:p-[20px] shadow-premium bg-white rounded-[32px] mb-5 mt-5">
@@ -506,6 +508,99 @@
             </div>
         </footer>
     </div>
+
+    <!-- AOS JS and Initialization -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // 1. Advance AOS Animation Setup
+
+            // Hero Section
+            const heroText = document.querySelector('h1')?.parentElement;
+            if (heroText) heroText.setAttribute('data-aos', 'fade-right');
+            const heroImg = document.querySelector('img[alt="BullPay Dashboard"]')?.parentElement;
+            if (heroImg) { 
+                heroImg.setAttribute('data-aos', 'fade-left'); 
+                heroImg.setAttribute('data-aos-delay', '200'); 
+            }
+
+            // Section Titles
+            document.querySelectorAll('h2').forEach(h2 => {
+                h2.parentElement.setAttribute('data-aos', 'fade-up');
+            });
+
+            // Feature Cards Staggering
+            document.querySelectorAll('.h-\\[110px\\]').forEach((card, i) => {
+                card.setAttribute('data-aos', 'fade-up');
+                card.setAttribute('data-aos-delay', (i % 4) * 100);
+            });
+
+            // Payment Rails Staggering
+            const railsGrid = document.querySelector('.grid-cols-2.sm\\:grid-cols-3');
+            if (railsGrid) {
+                Array.from(railsGrid.children).forEach((card, i) => {
+                    card.setAttribute('data-aos', 'zoom-in');
+                    card.setAttribute('data-aos-delay', (i % 6) * 100);
+                });
+            }
+
+            // Clarity Section
+            const clarityImg = document.querySelector('img[alt="Transactions Clarity"]');
+            if (clarityImg) {
+                const clarityLeft = clarityImg.parentElement;
+                clarityLeft.setAttribute('data-aos', 'fade-right');
+                const clarityRight = clarityLeft.nextElementSibling;
+                if (clarityRight) {
+                    clarityRight.setAttribute('data-aos', 'fade-left');
+                    clarityRight.querySelectorAll('.flex.gap-5').forEach((pt, i) => {
+                        pt.setAttribute('data-aos', 'fade-up');
+                        pt.setAttribute('data-aos-delay', (i * 100) + 100);
+                    });
+                }
+            }
+
+            // Move Faster Steps Staggering
+            document.querySelectorAll('.flex.items-center.gap-4').forEach((step, i) => {
+                step.setAttribute('data-aos', 'fade-up');
+                step.setAttribute('data-aos-delay', i * 150);
+            });
+
+            // Integration Steps Staggering
+            document.querySelectorAll('.flex.items-center.w-full.lg\\:w-auto').forEach((step, i) => {
+                step.setAttribute('data-aos', 'fade-up');
+                step.setAttribute('data-aos-delay', i * 100);
+            });
+
+            // Footer CTA
+            const ctaContainer = document.querySelector('.max-w-2xl');
+            if (ctaContainer) ctaContainer.setAttribute('data-aos', 'fade-right');
+            const ctaBtns = document.querySelector('.flex.flex-col.sm\\:flex-row.gap-4.flex-shrink-0');
+            if (ctaBtns) { 
+                ctaBtns.setAttribute('data-aos', 'fade-left'); 
+                ctaBtns.setAttribute('data-aos-delay', '200'); 
+            }
+
+            // Initialize AOS
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 50,
+                easing: 'ease-out-cubic'
+            });
+
+            // 2. Optimize Images
+            document.querySelectorAll("img").forEach((img, index) => {
+                if (index > 2) {
+                    if (!img.getAttribute("loading")) {
+                        img.setAttribute("loading", "lazy");
+                    }
+                    img.setAttribute("decoding", "async");
+                } else {
+                    img.setAttribute("fetchpriority", "high");
+                }
+            });
+        });
+    </script>
 </body>
 
 </html>
