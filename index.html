@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>BullPay | One Gateway for Pay-In & Pay-Out</title>
+    <meta name="description"
+        content="BullPay helps merchants receive payments, send payouts, monitor transactions, and manage reconciliation in one platform.">
+    <link rel="icon" href="./assets/logo/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bp: {
+                            navy: '#0D1B3D',
+                            green: '#009966',
+                            teal: '#00A9B7',
+                            mint: '#E6F4EF',
+                            light: '#F8FBFA',
+                            gray: '#6B7280',
+                            line: '#D9E7E2',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 18px 45px rgba(13,27,61,.08)',
+                        'premium': '0 20px 50px rgba(13, 27, 61, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .bp-gradient-bg {
+                background: radial-gradient(circle at 82% 12%, rgba(0,153,102,.12), transparent 32%), 
+                            linear-gradient(180deg, #fff 0%, #F8FBFA 100%);
+            }
+        }
+        
+        .nav-item-dropdown::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat center;
+            display: inline-block;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-bp-navy leading-relaxed overflow-x-hidden m-0">
+    <div class="max-w-[1200px] mx-auto px-6">
+        <!-- Header -->
+        <header class="flex items-center justify-between py-6 sticky top-0 bg-white/80 backdrop-blur-md z-[100]">
+            <img src="./assets/logo/bullpay-logo-horizontal.svg" alt="BullPay" class="h-[38px]">
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="nav-item-dropdown text-[15px] font-semibold text-bp-navy hover:text-bp-green transition-colors cursor-pointer flex items-center gap-1">Solutions</a>
+                <a class="text-[15px] font-semibold text-bp-navy hover:text-bp-green transition-colors cursor-pointer">Payment Methods</a>
+                <a class="text-[15px] font-semibold text-bp-navy hover:text-bp-green transition-colors cursor-pointer">Support</a>
+                <a class="text-[15px] font-semibold text-bp-navy hover:text-bp-green transition-colors cursor-pointer">Integration</a>
+                <a class="text-[15px] font-semibold text-bp-navy hover:text-bp-green transition-colors cursor-pointer">Contact</a>
+                <a href="#" class="bg-bp-navy text-white px-5 py-2.5 rounded-lg font-bold text-[15px] flex items-center gap-2 hover:-translate-y-0.5 hover:bg-[#1a2b5a] transition-all">Talk to Sales &rarr;</a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Hero Section -->
+            <section class="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-10 items-center p-[60px] relative">
+                <!-- Background Decoration -->
+                <div class="absolute -top-[100px] -right-[10%] w-[800px] h-[800px] opacity-40 z-[-1] pointer-events-none hidden lg:block">
+                     <img src="./assets/illustrations/growth-arrow-bg.svg" alt="" class="w-full h-full object-contain opacity-10">
+                </div>
+
+                <div class="text-center lg:text-left">
+                    <span class="inline-block px-3.5 py-1.5 border-[1.5px] border-bp-line rounded-full text-bp-green uppercase text-[13px] font-bold tracking-wider mb-6">One gateway for pay-in & pay-out</span>
+                    <h1 class="text-4xl md:text-[44px] font-extrabold leading-[1.05] mb-6 tracking-tight">Receive payments.<br><span class="text-bp-green">Send payouts.</span><br>Manage everything in one place.</h1>
+                    <p class="text-[15px] text-bp-gray max-w-[440px] mb-10 leading-relaxed mx-auto lg:mx-0">BullPay helps merchants accept customer payments, process payouts, monitor transaction status, and manage reconciliation through one reliable payment gateway platform.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 mb-10 justify-center lg:justify-start">
+                        <a href="#" class="bg-bp-navy text-white px-7 py-4 rounded-xl font-bold text-base flex items-center justify-center gap-2 hover:-translate-y-0.5 hover:shadow-lg transition-all">Request Demo &rarr;</a>
+                        <a href="#" class="bg-white text-bp-navy border-[1.5px] border-bp-line px-7 py-4 rounded-xl font-bold text-base flex items-center justify-center gap-2 hover:border-bp-green hover:text-bp-green transition-all">Start Integration &rarr;</a>
+                    </div>
+                    <div class="flex flex-wrap gap-6 justify-center lg:justify-start">
+                        <div class="flex items-center gap-2 text-sm font-semibold text-bp-navy"><img src="./assets/icons/check_bullet.png" alt="" style="width: 20px; height: 20px;"> Secure & Reliable</div>
+                        <div class="flex items-center gap-2 text-sm font-semibold text-bp-navy"><span class="hidden sm:inline text-bp-line">|</span> <img src="./assets/icons/check_bullet.png" alt="" style="width: 20px; height: 20px;"> Built for Merchants</div>
+                        <div class="flex items-center gap-2 text-sm font-semibold text-bp-navy"><span class="hidden sm:inline text-bp-line">|</span> <img src="./assets/icons/check_bullet.png" alt="" style="width: 20px; height: 20px;"> Scalable Growth</div>
+                    </div>
+                </div>
+                <div class="mt-10 lg:mt-0">
+                    <img src="./assets/illustrations/dashboard-hero.svg" alt="BullPay Dashboard" class="w-full drop-shadow-2xl rounded-2xl lg:scale-105">
+                </div>
+            </section>
+
+            <!-- Features 1 -->
+            <section class="p-6 md:p-[60px] bg-white border-bp-line rounded-[32px] shadow-premium mb-5 mt-5">
+                <div class="flex flex-col lg:flex-row justify-between items-start mb-[60px] gap-10">
+                    <h2 class="text-3xl md:text-[38px] font-extrabold leading-tight m-0 max-w-[480px]">Payment operations should <span class="text-bp-green">not</span> slow your business down.</h2>
+                    <p class="text-base text-bp-gray max-w-[500px] leading-relaxed">Uncertainty in payment status, manual reconciliation, settlement questions, callback delays, pay-out tracking, and slow issue escalation can disrupt cashflow and consume valuable time.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Feature Card 1 -->
+                    <div class="bg-white border border-bp-line h-[110px] rounded-[18px] p-6 transition-all duration-300 shadow-sm hover:-translate-y-1 hover:border-bp-green hover:shadow-card group flex items-center gap-4">
+                        <div class="w-[54px] h-[54px] shrink-0 bg-bp-mint rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <img src="./assets/icons/eye.svg" alt="" class="w-6 h-6">
+                        </div>
+                        <div>
+                            <h3 class="text-[11px] font-bold mb-1">Transaction visibility</h3>
+                            <p class="text-[10px] text-bp-gray leading-relaxed">See every payment and payout status in real time.</p>
+                        </div>
+                    </div>
+                    <!-- Feature Card 2 -->
+                    <div class="bg-white border border-bp-line h-[110px] rounded-[18px] p-6 transition-all duration-300 shadow-sm hover:-translate-y-1 hover:border-bp-green hover:shadow-card group flex items-center gap-4">
+                        <div class="w-[54px] h-[54px] shrink-0 bg-bp-mint rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <img src="./assets/icons/settlement_clarity.png" alt="" class="w-6 h-6">
+                        </div>
+                        <div>
+                            <h3 class="text-[12px] font-bold mb-1">Settlement clarity</h3>
+                            <p class="text-[10px] text-bp-gray leading-relaxed">Know what's settled, pending, and on the way.</p>
+                        </div>
+                    </div>
+                    <!-- Feature Card 3 -->
+                    <div class="bg-white border border-bp-line h-[110px] rounded-[18px] p-6 transition-all duration-300 shadow-sm hover:-translate-y-1 hover:border-bp-green hover:shadow-card group flex items-center gap-4">
+                        <div class="w-[54px] h-[54px] shrink-0 bg-bp-mint rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <img src="./assets/icons/support.svg" alt="" class="w-6 h-6">
+                        </div>
+                        <div>
+                            <h3 class="text-[14px] font-bold mb-1">Faster support</h3>
+                            <p class="text-[9px] text-bp-gray leading-relaxed">Get faster issue resolution with clear status tracking.</p>
+                        </div>
+                    </div>
+                    <!-- Feature Card 4 -->
+                    <div class="bg-white border border-bp-line h-[110px] rounded-[18px] p-6 transition-all duration-300 shadow-sm hover:-translate-y-1 hover:border-bp-green hover:shadow-card group flex items-center gap-4">
+                        <div class="w-[54px] h-[54px] shrink-0 bg-bp-mint rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <img src="./assets/icons/controls.png" alt="" class="w-6 h-6">
+                        </div>
+                        <div>
+                            <h3 class="text-[12px] font-bold mb-1">Operational control</h3>
+                            <p class="text-[9px] text-bp-gray leading-relaxed">Manage, monitor, and reconcile with confidence.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features 2 -->
+            <section class="p-6 md:p-[20px] bg-white rounded-[32px] mb-5 mt-5">
+                <div class="text-center mb-[10px]">
+                    <h2 class="text-3xl md:text-[38px] mb-[40px] mt-[30px] font-extrabold m-0">One gateway for <span class="text-bp-green">pay-in</span> and <span class="text-bp-green">pay-out</span>.</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white border border-bp-line h-[110px] rounded-[18px] p-6 transition-all duration-300 shadow-sm hover:-translate-y-1 hover:border-bp-green hover:shadow-card group flex items-center gap-4">
+                        <div class="w-[54px] h-[54px] shrink-0 bg-bp-mint rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <img src="./assets/icons/wallet.svg" alt="" class="w-6 h-6">
+                        </div>
+                        <div>
+                            <h3 class="text-[12px] font-bold mb-1">Accept customer payments</h3>
+                            <p class="text-[10px] text-bp-gray leading-relaxed">Collect payments through multiple channels and payment methods.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-bp-line h-[110px] rounded-[18px] p-6 transition-all duration-300 shadow-sm hover:-translate-y-1 hover:border-bp-green hover:shadow-card group flex items-center gap-4">
+                        <div class="w-[54px] h-[54px] shrink-0 bg-bp-mint rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <img src="./assets/icons/send_payout.png" alt="" class="w-6 h-6">
+                        </div>
+                        <div>
+                            <h3 class="text-[12px] font-bold mb-1">Send business payouts</h3>
+                            <p class="text-[10px] text-bp-gray leading-relaxed">Disburse funds to customers, vendors, affiliates, or partners securely.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-bp-line h-[110px] rounded-[18px] p-6 transition-all duration-300 shadow-sm hover:-translate-y-1 hover:border-bp-green hover:shadow-card group flex items-center gap-4">
+                        <div class="w-[54px] h-[54px] shrink-0 bg-bp-mint rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <img src="./assets/icons/monitor_transaction.png" alt="" class="w-6 h-6">
+                        </div>
+                        <div>
+                            <h3 class="text-[10px] font-bold mb-1">Monitor transaction status</h3>
+                            <p class="text-[10px] text-bp-gray leading-relaxed">Track real-time transaction updates, callbacks, and settlement progress.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-bp-line h-[110px] rounded-[18px] p-6 transition-all duration-300 shadow-sm hover:-translate-y-1 hover:border-bp-green hover:shadow-card group flex items-center gap-4">
+                        <div class="w-[54px] h-[54px] shrink-0 bg-bp-mint rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <img src="./assets/icons/settlement_clarity.png" alt="" class="w-6 h-6">
+                        </div>
+                        <div>
+                            <h3 class="text-[11px] font-bold mb-1">Reconcile records clearly</h3>
+                            <p class="text-[10px] text-bp-gray leading-relaxed">Match transactions and settlements faster with clean reporting.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Payment Rails -->
+            <section class="p-2 md:p-[20px] bg-white rounded-[32px] mb-5 mt-5">
+                <div class="text-center mb-[30px]">
+                    <h2 class="text-3xl md:text-[38px] font-extrabold m-0">Built for Indonesia’s <span class="text-bp-green">key payment rails</span>.</h2>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <div class="bg-white border border-bp-line rounded-2xl p-6 text-center transition-all hover:border-bp-green hover:shadow-lg cursor-pointer group">
+                        <div class="h-8 mb-4 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <img src="./assets/icons/qr.svg" alt="" class="h-8">
+                        </div>
+                        <span class="block text-sm font-bold">QRIS</span>
+                    </div>
+                    <div class="bg-white border border-bp-line rounded-2xl p-6 text-center transition-all hover:border-bp-green hover:shadow-lg cursor-pointer group">
+                        <div class="h-8 mb-4 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <img src="./assets/icons/bank.svg" alt="" class="h-7">
+                        </div>
+                        <span class="block text-sm font-bold">Virtual Account</span>
+                    </div>
+                    <div class="bg-white border border-bp-line rounded-2xl p-6 text-center transition-all hover:border-bp-green hover:shadow-lg cursor-pointer group">
+                        <div class="h-8 mb-4 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <img src="./assets/icons/wallet.svg" alt="" class="h-7">
+                        </div>
+                        <span class="block text-sm font-bold">E-Wallet</span>
+                    </div>
+                    <div class="bg-white border border-bp-line rounded-2xl p-6 text-center transition-all hover:border-bp-green hover:shadow-lg cursor-pointer group">
+                        <div class="h-8 mb-4 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <img src="./assets/icons/bank_transfer.png" alt="" class="h-7">
+                        </div>
+                        <span class="block text-sm font-bold">Bank Transfer</span>
+                    </div>
+                    <div class="bg-white border border-bp-line rounded-2xl p-6 text-center transition-all hover:border-bp-green hover:shadow-lg cursor-pointer group">
+                        <div class="h-8 mb-4 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <img src="./assets/icons/send_payout.png" alt="" class="h-7">
+                        </div>
+                        <span class="block text-sm font-bold">Pay-Out / Disbursement</span>
+                    </div>
+                    <div class="bg-white border border-bp-line rounded-2xl p-6 text-center transition-all hover:border-bp-green hover:shadow-lg cursor-pointer group">
+                        <div class="h-8 mb-4 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <img src="./assets/icons/future_channels.png" alt="" class="h-12">
+                        </div>
+                        <span class="block text-sm font-bold">Future Channels</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Clarity Section -->
+            <section class="py-10">
+                <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-20 items-center">
+                    <div>
+                        <img src="./assets/illustrations/dashboard-growth.svg" alt="Transactions Clarity" class="w-full drop-shadow-xl">
+                    </div>
+                    <div>
+                        <h2 class="text-[28px] font-extrabold mb-10 leading-tight">Track every transaction with <span class="text-bp-green">more clarity.</span></h2>
+                        <div class="flex flex-col gap-8">
+                            <div class="flex gap-5">
+                                <div class="w-12 h-12 bg-bp-mint rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <img src="./assets/icons/real_time.png" alt="" class="w-6 h-6">
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold mb-2">Real-time transaction monitoring</h4>
+                                    <p class="text-[15px] text-bp-gray leading-relaxed">Live updates for payments, payouts, and settlements.</p>
+                                </div>
+                            </div>
+                            <span style="border: none; border-top: 2px dotted rgb(199, 199, 199);" class="w-full"></span>
+                            <div class="flex gap-5">
+                                <div class="w-12 h-12 bg-bp-mint rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <img src="./assets/icons/settlement_payout.png" alt="" class="w-6 h-6">
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold mb-2">Settlement and payout reporting</h4>
+                                    <p class="text-[15px] text-bp-gray leading-relaxed">Detailed reports for settlements, fees, and disbursements.</p>
+                                </div>
+                            </div>
+                            <span style="border: none; border-top: 2px dotted rgb(199, 199, 199);" class="w-full"></span>
+                            <div class="flex gap-5">
+                                <div class="w-12 h-12 bg-bp-mint rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <img src="./assets/icons/reconcile_support.png" alt="" class="w-6 h-6">
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold mb-2">Reconciliation support</h4>
+                                    <p class="text-[15px] text-bp-gray leading-relaxed">Tools and data designed to simplify your reconciliation.</p>
+                                </div>
+                            </div>
+                            <span style="border: none; border-top: 2px dotted rgb(199, 199, 199);" class="w-full"></span>
+                            <div class="flex gap-5">
+                                <div class="w-12 h-12 bg-bp-mint rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <img src="./assets/icons/callback_visibility.png" alt="" class="w-6 h-6">
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold mb-2">Callback and status visibility</h4>
+                                    <p class="text-[15px] text-bp-gray leading-relaxed">Reliable callbacks and status tracking across channels.</p>
+                                </div>
+                            </div>
+                            <span style="border: none; border-top: 2px dotted rgb(199, 199, 199);" class="w-full"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="p-8 md:p-12 bg-white border border-bp-line rounded-[32px] shadow-premium mb-10 mt-10 overflow-hidden">
+                <div class="text-center mb-16">
+                    <h2 class="text-2xl md:text-[32px] font-extrabold m-0 text-bp-navy">When issues happen, BullPay helps you <span class="text-bp-green font-extrabold">move faster.</span></h2>
+                </div>
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-2">
+                    <!-- Step 1 -->
+                    <div class="flex items-center gap-4">
+                        <div class="flex flex-col items-center gap-2 flex-shrink-0">
+                            <div class="w-14 h-14 bg-white border border-bp-line rounded-full flex items-center justify-center shadow-sm">
+                                <img src="./assets/icons/merchant_inquiry.png" alt="" class="w-6 h-6">
+                            </div>
+                            <div class="w-5 h-5 bg-bp-green text-white rounded-full flex items-center justify-center text-[10px] font-extrabold">1</div>
+                        </div>
+                        <div class="max-w-[130px]">
+                            <h4 class="text-[13px] font-bold mb-0.5 text-bp-navy leading-tight">Merchant inquiry</h4>
+                            <p class="text-[11px] text-bp-gray leading-tight">You raise the issue through support.</p>
+                        </div>
+                    </div>
+                    <div class="hidden lg:block text-bp-line text-xl font-light">→</div>
+
+                    <!-- Step 2 -->
+                    <div class="flex items-center gap-4">
+                        <div class="flex flex-col items-center gap-2 flex-shrink-0">
+                            <div class="w-14 h-14 bg-white border border-bp-line rounded-full flex items-center justify-center shadow-sm">
+                                <img src="./assets/icons/bullpay_check.png" alt="" class="w-6 h-6">
+                            </div>
+                            <div class="w-5 h-5 bg-bp-green text-white rounded-full flex items-center justify-center text-[10px] font-extrabold">2</div>
+                        </div>
+                        <div class="max-w-[130px]">
+                            <h4 class="text-[13px] font-bold mb-0.5 text-bp-navy leading-tight">BullPay check</h4>
+                            <p class="text-[11px] text-bp-gray leading-tight">We investigate and verify the transaction.</p>
+                        </div>
+                    </div>
+                    <div class="hidden lg:block text-bp-line text-xl font-light">→</div>
+
+                    <!-- Step 3 -->
+                    <div class="flex items-center gap-4">
+                        <div class="flex flex-col items-center gap-2 flex-shrink-0">
+                            <div class="w-14 h-14 bg-white border border-bp-line rounded-full flex items-center justify-center shadow-sm">
+                                <img src="./assets/icons/status_updated.png" alt="" class="w-6 h-6">
+                            </div>
+                            <div class="w-5 h-5 bg-bp-green text-white rounded-full flex items-center justify-center text-[10px] font-extrabold">3</div>
+                        </div>
+                        <div class="max-w-[130px]">
+                            <h4 class="text-[13px] font-bold mb-0.5 text-bp-navy leading-tight">Status update</h4>
+                            <p class="text-[11px] text-bp-gray leading-tight">We update you with clear progress.</p>
+                        </div>
+                    </div>
+                    <div class="hidden lg:block text-bp-line text-xl font-light">→</div>
+
+                    <!-- Step 4 -->
+                    <div class="flex items-center gap-4">
+                        <div class="flex flex-col items-center gap-2 flex-shrink-0">
+                            <div class="w-14 h-14 bg-white border border-bp-line rounded-full flex items-center justify-center shadow-sm">
+                                <img src="./assets/icons/excalation.png" alt="" class="w-6 h-6">
+                            </div>
+                            <div class="w-5 h-5 bg-bp-green text-white rounded-full flex items-center justify-center text-[10px] font-extrabold">4</div>
+                        </div>
+                        <div class="max-w-[130px]">
+                            <h4 class="text-[13px] font-bold mb-0.5 text-bp-navy leading-tight">Escalation</h4>
+                            <p class="text-[11px] text-bp-gray leading-tight">We escalate to relevant teams or partners.</p>
+                        </div>
+                    </div>
+                    <div class="hidden lg:block text-bp-line text-xl font-light">→</div>
+
+                    <!-- Step 5 -->
+                    <div class="flex items-center gap-4">
+                        <div class="flex flex-col items-center gap-2 flex-shrink-0">
+                            <div class="w-14 h-14 bg-white border border-bp-line rounded-full flex items-center justify-center shadow-sm">
+                                <img src="./assets/icons/check.svg" alt="" class="w-6 h-6">
+                            </div>
+                            <div class="w-5 h-5 bg-bp-green text-white rounded-full flex items-center justify-center text-[10px] font-extrabold">5</div>
+                        </div>
+                        <div class="max-w-[130px]">
+                            <h4 class="text-[13px] font-bold mb-0.5 text-bp-navy leading-tight">Resolution / Callback</h4>
+                            <p class="text-[11px] text-bp-gray leading-tight">We resolve the issue and confirm the outcome.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            </section>
+
+            <!-- Integration Section -->
+            <section class="p-1 md:p-[20px] shadow-premium bg-white rounded-[32px] mb-5 mt-5">
+                <div class="text-center">
+                    <h2 class="text-3xl md:text-[38px] font-extrabold m-0">Simple integration. <span class="text-bp-green">Structured onboarding.</span></h2>
+                    <p class="text-bp-gray mt-2.5 mb-3">From onboarding to monitoring, BullPay helps your team launch with confidence.</p>
+                </div>
+                <div class="flex flex-col lg:flex-row justify-between items-center gap-10 lg:gap-0">
+                    <div class="flex items-center w-full lg:w-auto">
+                        <div class="bg-white border border-bp-line rounded-2xl p-3 px-4 flex items-center gap-3 shadow-sm hover:border-bp-green hover:-translate-y-0.5 transition-all w-full">
+                            <img src="./assets/icons/bank.svg" alt="" class="w-10 h-10 flex-shrink-0">
+                            <div>
+                                <h4 class="text-[12px] font-bold mb-1">Business review</h4>
+                                <p class="text-[9px] text-bp-gray leading-tight max-w-[200px]">We understand your business needs and payment flows.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-px h-8 border-l-2 border-dotted border-bp-line lg:flex-grow lg:w-auto lg:h-px lg:border-t-2 lg:border-l-0 lg:mx-5"></div>
+                    <div class="flex items-center w-full lg:w-auto">
+                        <div class="bg-white border border-bp-line rounded-2xl p-3 px-4 flex items-center gap-3 shadow-sm hover:border-bp-green hover:-translate-y-0.5 transition-all w-full">
+                            <img src="./assets/icons/api.svg" alt="" class="w-10 h-10 flex-shrink-0">
+                            <div>
+                                <h4 class="text-[13px] font-bold mb-1">API setup</h4>
+                                <p class="text-[9px] text-bp-gray leading-tight max-w-[200px]">Integrate easily with our well-documented APIs and SDKs.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-px h-8 border-l-2 border-dotted border-bp-line lg:flex-grow lg:w-auto lg:h-px lg:border-t-2 lg:border-l-0 lg:mx-5"></div>
+                    <div class="flex items-center w-full lg:w-auto">
+                        <div class="bg-white border border-bp-line rounded-2xl p-3 px-4 flex items-center gap-3 shadow-sm hover:border-bp-green hover:-translate-y-0.5 transition-all w-full">
+                            <img src="./assets/icons/testing.png" alt="" class="w-10 h-10 flex-shrink-0">
+                            <div>
+                                <h4 class="text-[13px] font-bold mb-1">Testing</h4>
+                                <p class="text-[9px] text-bp-gray leading-tight max-w-[200px]">We test together to ensure everything works as expected.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-px h-8 border-l-2 border-dotted border-bp-line lg:flex-grow lg:w-auto lg:h-px lg:border-t-2 lg:border-l-0 lg:mx-5"></div>
+                    <div class="flex items-center w-full lg:w-auto">
+                        <div class="bg-white border border-bp-line rounded-2xl p-3 px-4 flex items-center gap-3 shadow-sm hover:border-bp-green hover:-translate-y-0.5 transition-all w-full">
+                            <img src="./assets/icons/activation.png" alt="" class="w-10 h-10 flex-shrink-0">
+                            <div>
+                                <h4 class="text-[13px] font-bold mb-1">Activation</h4>
+                                <p class="text-[9px] text-bp-gray leading-tight max-w-[200px]">Your account and payment routes are activated.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-px h-8 border-l-2 border-dotted border-bp-line lg:flex-grow lg:w-auto lg:h-px lg:border-t-2 lg:border-l-0 lg:mx-5"></div>
+                    <div class="flex items-center w-full lg:w-auto">
+                        <div class="bg-white border border-bp-line rounded-2xl p-3 px-4 flex items-center gap-3 shadow-sm hover:border-bp-green hover:-translate-y-0.5 transition-all w-full">
+                            <img src="./assets/icons/go_live.png" alt="" class="w-10 h-10 flex-shrink-0">
+                            <div>
+                                <h4 class="text-[13px] font-bold mb-1">Go live</h4>
+                                <p class="text-[9px] text-bp-gray leading-tight max-w-[200px]">Start accepting payments and sending payouts.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer CTA -->
+            <section class="p-8 md:p-12 bg-white border border-bp-line rounded-[32px] shadow-premium overflow-hidden relative">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-10 relative z-10">
+                    <div class="max-w-2xl">
+                        <h2 class="text-2xl md:text-3xl font-extrabold mb-3 leading-tight">
+                            Ready to <span class="text-bp-green">simplify your payment operations?</span>
+                        </h2>
+                        <p class="text-base text-bp-gray leading-relaxed">
+                            Connect with BullPay and build a cleaner payment flow for your business.
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4 flex-shrink-0">
+                        <a href="#" class="bg-bp-navy text-white px-8 py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-3 hover:-translate-y-0.5 hover:shadow-lg transition-all">
+                            Contact BullPay 
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                        </a>
+                        <a href="#" class="bg-white text-bp-navy border-[1.5px] border-bp-green px-8 py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-3 hover:bg-bp-mint hover:-translate-y-0.5 transition-all">
+                            Request Integration Demo 
+                            <svg class="w-4 h-4 text-bp-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                        </a>
+                    </div>
+                </div>
+                <!-- Background Decoration -->
+                <div class="absolute bottom-0 right-0 w-80 h-full opacity-20 pointer-events-none translate-x-1/4 translate-y-1/4 lg:translate-x-0 lg:translate-y-0">
+                    <img src="./assets/illustrations/growth-arrow-bg.svg" alt="" class="w-full h-full object-contain object-right-bottom scale-125">
+                </div>
+            </section>
+        </main>
+
+        <hr>
+        <footer class="pt-20 pb-10 ">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr] gap-10 mb-[60px]">
+                <div>
+                    <img src="./assets/logo/bullpay-logo-horizontal.svg" alt="BullPay" class="h-[60px] mb-6">
+                    <p class="text-[15px] text-bp-gray max-w-[200px] leading-relaxed">Growth Engine for Payment Partners</p>
+                </div>
+                <div>
+                    <h5 class="text-sm font-extrabold uppercase tracking-wider mb-6 text-bp-gray">Contact</h5>
+                    <div class="flex flex-col gap-3">
+                        <div class="text-[15px] font-semibold">hello@bullpay.id</div>
+                        <div class="text-[15px] font-semibold">+62 21 3000 8888</div>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="text-sm font-extrabold uppercase tracking-wider mb-6 text-bp-gray">Solutions</h5>
+                    <ul class="list-none p-0 m-0">
+                        <li class="mb-3.5"><a href="#" class="no-underline text-bp-navy text-[15px] font-semibold hover:text-bp-green transition-colors">Pay-In</a></li>
+                        <li class="mb-3.5"><a href="#" class="no-underline text-bp-navy text-[15px] font-semibold hover:text-bp-green transition-colors">Pay-Out</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-sm font-extrabold uppercase tracking-wider mb-6 text-bp-gray">Company</h5>
+                    <ul class="list-none p-0 m-0">
+                        <li class="mb-3.5"><a href="#" class="no-underline text-bp-navy text-[15px] font-semibold hover:text-bp-green transition-colors">About Us</a></li>
+                        <li class="mb-3.5"><a href="#" class="no-underline text-bp-navy text-[15px] font-semibold hover:text-bp-green transition-colors">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-sm font-extrabold uppercase tracking-wider mb-6 text-bp-gray">Resources</h5>
+                    <ul class="list-none p-0 m-0">
+                        <li class="mb-3.5"><a href="#" class="no-underline text-bp-navy text-[15px] font-semibold hover:text-bp-green transition-colors">API Docs</a></li>
+                        <li class="mb-3.5"><a href="#" class="no-underline text-bp-navy text-[15px] font-semibold hover:text-bp-green transition-colors">Help Center</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 text-center text-sm text-bp-gray font-medium">
+                &copy; 2024 BullPay. All rights reserved.
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>

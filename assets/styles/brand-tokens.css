@@ -1,0 +1,18 @@
+:root {
+  --bp-navy: #0D1B3D;
+  --bp-green: #009966;
+  --bp-teal: #00A9B7;
+  --bp-mint: #E6F4EF;
+  --bp-light: #F8FBFA;
+  --bp-gray: #6B7280;
+  --bp-line: #D9E7E2;
+  --bp-radius-sm: 12px;
+  --bp-radius-md: 18px;
+  --bp-radius-lg: 28px;
+  --bp-shadow-card: 0 18px 45px rgba(13,27,61,.08);
+}
+body { font-family: Inter, Arial, Helvetica, sans-serif; color: var(--bp-navy); background: #fff; }
+.bp-button-primary { background: var(--bp-navy); color:#fff; border-radius:12px; padding:14px 22px; font-weight:700; }
+.bp-button-secondary { background:#fff; color:var(--bp-navy); border:1px solid var(--bp-green); border-radius:12px; padding:14px 22px; font-weight:700; }
+.bp-card { background:#fff; border:1px solid var(--bp-line); border-radius:var(--bp-radius-md); box-shadow:var(--bp-shadow-card); }
+.bp-gradient-bg { background:radial-gradient(circle at 82% 12%, rgba(0,153,102,.12), transparent 32%), linear-gradient(180deg,#fff 0%,var(--bp-light) 100%); }

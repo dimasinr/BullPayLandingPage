@@ -1,0 +1,98 @@
+{
+  "brand": "BullPay",
+  "concept": "One Gateway for Pay-In & Pay-Out",
+  "hero": {
+    "eyebrow": "One gateway for pay-in & pay-out",
+    "headline": [
+      "Receive payments.",
+      "Send payouts.",
+      "Manage everything in one place."
+    ],
+    "subheadline": "BullPay helps merchants accept customer payments, process payouts, monitor transaction status, and manage reconciliation through one reliable payment gateway platform.",
+    "ctas": [
+      "Request Demo",
+      "Start Integration"
+    ],
+    "trust": [
+      "Secure & Reliable",
+      "Built for Merchants",
+      "Scalable Growth"
+    ]
+  },
+  "sections": [
+    {
+      "id": "problem",
+      "headline": "Payment operations should not slow your business down.",
+      "body": "Uncertainty in payment status, manual reconciliation, settlement questions, callback delays, pay-out tracking, and slow issue escalation can disrupt cashflow and consume valuable time.",
+      "cards": [
+        "Transaction visibility",
+        "Settlement clarity",
+        "Faster support",
+        "Operational control"
+      ]
+    },
+    {
+      "id": "solution",
+      "headline": "One gateway for pay-in and pay-out.",
+      "cards": [
+        "Accept customer payments",
+        "Send business payouts",
+        "Monitor transaction status",
+        "Reconcile records clearly"
+      ]
+    },
+    {
+      "id": "coverage",
+      "headline": "Built for Indonesia’s key payment rails.",
+      "rails": [
+        "QRIS",
+        "Virtual Account",
+        "E-Wallet",
+        "Bank Transfer",
+        "Pay-Out / Disbursement",
+        "Future Channels"
+      ]
+    },
+    {
+      "id": "clarity",
+      "headline": "Track every transaction with more clarity.",
+      "bullets": [
+        "Real-time transaction monitoring",
+        "Settlement and payout reporting",
+        "Reconciliation support",
+        "Callback and status visibility"
+      ]
+    },
+    {
+      "id": "support",
+      "headline": "When issues happen, BullPay helps you move faster.",
+      "steps": [
+        "Merchant inquiry",
+        "BullPay check",
+        "Status update",
+        "Escalation if needed",
+        "Resolution / callback"
+      ]
+    },
+    {
+      "id": "integration",
+      "headline": "Simple integration. Structured onboarding.",
+      "steps": [
+        "Business review",
+        "API setup",
+        "Testing",
+        "Activation",
+        "Go live"
+      ]
+    },
+    {
+      "id": "cta",
+      "headline": "Ready to simplify your payment operations?",
+      "body": "Connect with BullPay and build a cleaner payment flow for your business.",
+      "ctas": [
+        "Contact BullPay",
+        "Request Integration Demo"
+      ]
+    }
+  ]
+}
